@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality at one third fails the strict inequality. Row count zero and palette size zero are excluded explicitly.",
+      "clause": "strict-existence",
+      "conclusion": "For a feasible palette, the source minimum is at most its size. Conversely, a ratio witness supplies its minimizing palette and a proper coloring to meet the strict product comparison.",
+      "definitions": "The numerator is the minimum feasible palette size. The Lean palette is a feasibility witness and may exceed the minimum.",
+      "dependencies": "This correspondence uses the existence of the least feasible size and elementary arithmetic with a positive denominator.",
+      "hypotheses": "The denominator is positive, so multiplying by the row count preserves the direction of the strict comparison.",
+      "nonvacuity": "The positive patch is finite and nonempty, and assigning distinct labels to distinct points makes the feasible palette sizes nonempty.",
+      "quantifiers": "The source asks for at least one positive row count. Lean chooses that count and a positive palette size, then asks for a coloring on that patch.",
+      "scope_and_credit": "Brouwer, Joe and the two Nobles pose this first sentence of Question 3 on page 8. Their second sentence asks for the numerical limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin and edges with one coordinate zero are included. Index pairs with sum equal to the row count are omitted.",
+      "clause": "finite-patch",
+      "conclusion": "The allowed row indices run from zero through one below the row count, giving the triangular patch illustrated in Figure 1.",
+      "definitions": "The two natural indices count steps along basis directions of the unit triangular lattice, with rows indexed by their sum.",
+      "dependencies": "The natural-pair subtype specifies membership. The separate Euclidean embedding places these points in the plane.",
+      "hypotheses": "The row count is fixed by the outer existence claim, and each index is nonnegative with their sum strictly less than that count.",
+      "nonvacuity": "The origin satisfies the cutoff for every positive row count, and the two indices are each bounded by that row count.",
+      "quantifiers": "For each chosen positive row count, every nonnegative index pair satisfying the sum cutoff is a point of the subtype.",
+      "scope_and_credit": "The finite patch comes from Question 1 and Figure 1 and is the object in Question 3. The preceding discussion also considers infinite stripes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate rule applies to points on every edge. The positive vertical multiplier recovers the second index and the horizontal coordinate then recovers the first.",
+      "clause": "euclidean-embedding",
+      "conclusion": "The Lean coordinates agree with both components of the displayed set formula, so the distance comparisons are Euclidean tests within that patch.",
+      "definitions": "The basis vectors have unit length and meet at sixty degrees. The horizontal coordinate is the first index plus half the second, and the vertical coordinate is the second times half the square root of three.",
+      "dependencies": "Mathlib provides real square root and the Euclidean metric. The coordinate basis fixes a placement of the drawn lattice.",
+      "hypotheses": "The natural indices are coerced to reals and the metric is the two-dimensional real Euclidean metric.",
+      "nonvacuity": "The origin maps to the origin, distinct points remain distinct, and the first unit triangle is present on any patch of at least two rows.",
+      "quantifiers": "The embedding applies the same coordinate rule to every point of the chosen patch and to all three vertices in the triangle test.",
+      "scope_and_credit": "This is a coordinate representation of the preprint’s unit triangular lattice and applies to triangles at all angles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any unused labels can be discarded and the image relabeled as a smaller palette. On a positive patch an empty palette cannot supply a map.",
+      "clause": "palette-and-minimum",
+      "conclusion": "A proper map bounds the source minimum from above. In the reverse direction, a minimizing map furnishes the Lean witness.",
+      "definitions": "The finite codomain has as many labels as the chosen palette, with unused labels allowed.",
+      "dependencies": "The reduction uses finiteness, nonemptiness and the monotonic implication from an upper bound on the minimum to a strict ratio witness.",
+      "hypotheses": "The palette is positive and every qualifying triple must satisfy properness under the same total map.",
+      "nonvacuity": "Giving all points distinct labels yields a feasible proper map. The least feasible palette size therefore exists and is positive.",
+      "quantifiers": "The single existentially chosen map assigns a label to every point of the chosen patch before the condition on triples is evaluated.",
+      "scope_and_credit": "Page 1 defines the minimum in Question 1, and Question 3 applies a strict threshold to its ratio with row count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated vertices cannot produce a spurious zero-side triangle. Unequal distances impose no color condition. On a one-row patch no triple qualifies.",
+      "clause": "proper-coloring",
+      "conclusion": "Negating the conjunction of the two color equalities excludes precisely the case where all three vertices share one color.",
+      "definitions": "Pairwise distinct vertices and the two equal-distance equations characterize nondegenerate equilateral triangles under the injective embedding.",
+      "dependencies": "The equality tests use the Euclidean metric. Equality transitivity gives equality of all three sides and, when both color equalities hold, all three colors.",
+      "hypotheses": "All three pairs must be distinct. The first distance equals both other side distances, with no restriction on side length or orientation.",
+      "nonvacuity": "The origin and two unit step points form an equilateral triangle once there are at least two rows. Every candidate strict ratio witness has at least four rows.",
+      "quantifiers": "After fixing the coloring, Lean quantifies over every ordered triple of patch points, covering each unordered triple.",
+      "scope_and_credit": "Page 2 of the preprint includes every orientation. The cited Lyall and Magyar variant has the separate restriction of a horizontal bottom side.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e447ba348669dccb337676cb254011946c49cb73d2f315a4844dce24fbb6a17c",
+  "repository": "lean4human/L4H-20261211-022516-DD9D-TriangularLatticeStrictColoringRatio",
+  "reviewer_operation": "site-review-NXs7BqjwTzh7ovLjZWU8ksGvscxUOvY0p2aVv4ntTBA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the preprint on pages 1 and 2 for the patch and proper-coloring definitions, and on page 8 for the first sentence of Question 3. The five clauses account for positive existential parameters, the strict threshold, the full finite patch, the Euclidean geometry, the minimum via a feasible palette, and the universal no-monochromatic-triangle test. The second sentence separately asks for a numerical limit. The four authors pose Question 3 and give separate credit for the underlying minimum-color problem.",
+  "source_digest": "515d06adb873791fac0a73fd81757b8332ea7851dd6569728603fcff8e579e79",
+  "target_id": "proposition"
+}

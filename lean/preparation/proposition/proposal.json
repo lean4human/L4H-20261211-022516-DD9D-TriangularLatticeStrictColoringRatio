@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a positive integer $k$ such that $\\frac{f(k)}{k}<\\frac{1}{3}$?",
+      "id": "strict-existence",
+      "lean_fragment": "∃ k m : ℕ, 0 < k ∧ 0 < m ∧ 3 * m < k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $T_n$ be the triangular patch of the unit triangular lattice with $n$ rows in the Euclidean plane.\n\n$$T_n=\\left\\{\\left(i+\\frac{j}{2},\\frac{\\sqrt{3}\\,j}{2}\\right)\\ \\middle|\\ i,j\\in\\mathbb{Z}_{\\ge 0},\\ i+j<n\\right\\}.$$",
+      "id": "finite-patch",
+      "lean_fragment": "let Point := {p : ℕ × ℕ // p.1 + p.2 < k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$T_n=\\left\\{\\left(i+\\frac{j}{2},\\frac{\\sqrt{3}\\,j}{2}\\right)\\ \\middle|\\ i,j\\in\\mathbb{Z}_{\\ge 0},\\ i+j<n\\right\\}.$$",
+      "id": "euclidean-embedding",
+      "lean_fragment": "let embed (p : Point) : EuclideanSpace ℝ (Fin 2) :=\n      WithLp.toLp 2 ![(p.val.1 : ℝ) + (p.val.2 : ℝ) / 2,\n        Real.sqrt 3 * (p.val.2 : ℝ) / 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f(n)$ be the minimum palette size of a proper coloring of $T_n$. Equivalently, the question asks whether some positive integers $k,m$ with $3m<k$ admit a proper coloring of $T_k$ with a palette of $m$ colors.",
+      "id": "palette-and-minimum",
+      "lean_fragment": "∃ color : Point → Fin m,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is proper if every triple of pairwise distinct points forming an equilateral triangle uses at least two colors. All orientations and side lengths are included.",
+      "id": "proper-coloring",
+      "lean_fragment": "∀ p q r : Point, p ≠ q → p ≠ r → q ≠ r →\n        dist (embed p) (embed q) = dist (embed p) (embed r) →\n        dist (embed p) (embed q) = dist (embed q) (embed r) →\n        ¬ (color p = color q ∧ color p = color r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8e68da9844b4508bbba2aee802ef226200fbdc68",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the first sentence of Question 3 as a finite coloring witness. The positive row count exceeds three times the positive palette size, and every equilateral triangle uses at least two colors.",
+      "credit": "Gaston A. Brouwer, Jonathan Joe, Abby A. Noble, and Matt Noble pose Question 3 in their 2024 preprint. They credit Braxton Carrigan with posing the underlying minimum color question in 2019 and record its appearance in the 2005 research program of Neil Lyall and Akos Magyar.",
+      "motivation": "The paper gives an asymptotic upper bound of one third for the minimum number of colors per row. A single finite proper coloring with a strictly smaller ratio would improve that bound by the construction on page eight.",
+      "statement": "Does there exist a positive integer $k$ such that $\\frac{f(k)}{k}<\\frac{1}{3}$?",
+      "title": "A strict improvement of the triangular lattice coloring ratio (Question 3, first part)"
+    },
+    "zh": {
+      "contribution": "本形式化把问题三的第一个问句写成有限着色见证。行数必须严格大于正色数的三倍，并且格中每个等边三角形都必须用到至少两种颜色。",
+      "credit": "Gaston A. Brouwer、Jonathan Joe、Abby A. Noble 和 Matt Noble 在二〇二四年预印本中提出问题三。论文记载 Braxton Carrigan 于二〇一九年提出基础最少着色问题，并追溯到 Neil Lyall 和 Akos Magyar 于二〇〇五年组织的研究项目。",
+      "motivation": "论文给出的每行最少色数的渐近上界为三分之一。只要在一个有限三角格上找到比值严格低于三分之一的适当着色，就能借助论文第八页的构造改进该上界。",
+      "statement": "是否存在正整数 $k$，使得 $\\frac{f(k)}{k}<\\frac{1}{3}$？",
+      "title": "三角格着色比值能否严格改进（问题 3 第一问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-022516-DD9D-TriangularLatticeStrictColoringRatio",
+  "review_scope": {
+    "boundary_cases": "The outer row of points is included. A ratio equal to one third does not qualify. Distinctness excludes repeated vertices from the equilateral test.",
+    "correspondence": {
+      "conclusion": "There exists a total proper coloring on the chosen patch with a positive palette whose size times three is strictly less than the row count.",
+      "correspondence": "Given the ratio, take a minimum feasible palette and clear the positive denominator. Given a proper palette witness, the minimum is at most that size, so the strict product inequality implies the strict ratio.",
+      "definitions": "The triangular patch is the finite lattice point set illustrated in Figure 1. The minimum is taken over palettes admitting a coloring with no monochromatic equilateral triangle.",
+      "hypotheses": "The row count and palette size are positive naturals. Distinctness and two equalities of Euclidean distances single out the nondegenerate equilateral triangles in the chosen patch.",
+      "reviewer": "site-review-NXs7BqjwTzh7ovLjZWU8ksGvscxUOvY0p2aVv4ntTBA",
+      "scope": "The registered proposition is Question 3 first sentence. Its second sentence asks for the numerical limiting ratio, and Question 1 asks for minimum palette sizes across row counts.",
+      "source_statement": "In the first sentence of Question 3 on page 8, the authors ask whether the minimum palette size divided by the positive row count is strictly below one third for some patch."
+    },
+    "dependencies": "Mathlib supplies natural numbers, finite palettes and real Euclidean geometry. The paper supplies the patch and properness definitions. No case calculation or asymptotic theorem is assumed by the target.",
+    "domains": "The row and palette counts are positive naturals, the two point indices are nonnegative naturals, and the two embedded coordinates and Euclidean distances are real.",
+    "nonvacuity": "Every positive patch contains the origin and admits a coloring by assigning distinct labels to its finitely many points. Thus the minimum exists and is positive.",
+    "preparer": "site-publication-8e68da9844b4508bbba2aee802ef226200fbdc68",
+    "reviewer": "site-review-NXs7BqjwTzh7ovLjZWU8ksGvscxUOvY0p2aVv4ntTBA",
+    "source_sha256": "515d06adb873791fac0a73fd81757b8332ea7851dd6569728603fcff8e579e79",
+    "target_digest": "c671fb651c395e343a312881c90f67e9aff3e421068601e5bc72101574954ee2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gaston A. Brouwer",
+      "Jonathan Joe",
+      "Abby A. Noble",
+      "Matt Noble"
+    ],
+    "locator": "Section 2, page 8, first sentence of Question 3, following the discussion of the asymptotic upper bound.",
+    "path": "README.md",
+    "prior_credit": "The four authors explicitly pose the strict improvement question. They credit Braxton Carrigan with the underlying minimum-color problem and note that it also appeared in the 2005 REU of Neil Lyall and Akos Magyar. The paper obtains the asymptotic upper bound of one third and asks whether it can be strictly improved.",
+    "revision": "8e68da9844b4508bbba2aee802ef226200fbdc68",
+    "sha256": "515d06adb873791fac0a73fd81757b8332ea7851dd6569728603fcff8e579e79"
+  },
+  "source_digest": "515d06adb873791fac0a73fd81757b8332ea7851dd6569728603fcff8e579e79",
+  "sources": {
+    "README.md": {
+      "sha256": "515d06adb873791fac0a73fd81757b8332ea7851dd6569728603fcff8e579e79"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ k m : ℕ, 0 < k ∧ 0 < m ∧ 3 * m < k ∧\n    let Point := {p : ℕ × ℕ // p.1 + p.2 < k}\n    let embed (p : Point) : EuclideanSpace ℝ (Fin 2) :=\n      WithLp.toLp 2 ![(p.val.1 : ℝ) + (p.val.2 : ℝ) / 2,\n        Real.sqrt 3 * (p.val.2 : ℝ) / 2]\n    ∃ color : Point → Fin m,\n      ∀ p q r : Point, p ≠ q → p ≠ r → q ≠ r →\n        dist (embed p) (embed q) = dist (embed p) (embed r) →\n        dist (embed p) (embed q) = dist (embed q) (embed r) →\n        ¬ (color p = color q ∧ color p = color r)\n",
+    "state": "preparing",
+    "target_digest": "c671fb651c395e343a312881c90f67e9aff3e421068601e5bc72101574954ee2"
+  },
+  "target_id": "proposition"
+}
