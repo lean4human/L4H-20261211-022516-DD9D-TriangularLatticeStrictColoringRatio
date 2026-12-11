@@ -24,6 +24,30 @@
           "value": "只要找到一个满足严格比值条件的有限三角格适当着色，就能改进论文得到的渐近上界。若答案为否，则说明任意正行数的三角格的着色比值都至少为三分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The outer row of points is included. A ratio equal to one third does not qualify. Distinctness excludes repeated vertices from the equilateral test.",
+        "correspondence": {
+          "conclusion": "There exists a total proper coloring on the chosen patch with a positive palette whose size times three is strictly less than the row count.",
+          "correspondence": "Given the ratio, take a minimum feasible palette and clear the positive denominator. Given a proper palette witness, the minimum is at most that size, so the strict product inequality implies the strict ratio.",
+          "definitions": "The triangular patch is the finite lattice point set illustrated in Figure 1. The minimum is taken over palettes admitting a coloring with no monochromatic equilateral triangle.",
+          "hypotheses": "The row count and palette size are positive naturals. Distinctness and two equalities of Euclidean distances single out the nondegenerate equilateral triangles in the chosen patch.",
+          "reviewer": "site-review-NXs7BqjwTzh7ovLjZWU8ksGvscxUOvY0p2aVv4ntTBA",
+          "scope": "The registered proposition is Question 3 first sentence. Its second sentence asks for the numerical limiting ratio, and Question 1 asks for minimum palette sizes across row counts.",
+          "source_statement": "In the first sentence of Question 3 on page 8, the authors ask whether the minimum palette size divided by the positive row count is strictly below one third for some patch."
+        },
+        "dependencies": "Mathlib supplies natural numbers, finite palettes and real Euclidean geometry. The paper supplies the patch and properness definitions. No case calculation or asymptotic theorem is assumed by the target.",
+        "domains": "The row and palette counts are positive naturals, the two point indices are nonnegative naturals, and the two embedded coordinates and Euclidean distances are real.",
+        "evidence": {
+          "audit_sha256": "59b81be42f5a0910fa8cc44cf89cd21f230feeb7aa7da0244c562102a956d04b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e447ba348669dccb337676cb254011946c49cb73d2f315a4844dce24fbb6a17c"
+        },
+        "nonvacuity": "Every positive patch contains the origin and admits a coloring by assigning distinct labels to its finitely many points. Thus the minimum exists and is positive.",
+        "preparer": "site-publication-8e68da9844b4508bbba2aee802ef226200fbdc68",
+        "reviewer": "site-review-NXs7BqjwTzh7ovLjZWU8ksGvscxUOvY0p2aVv4ntTBA",
+        "source_sha256": "515d06adb873791fac0a73fd81757b8332ea7851dd6569728603fcff8e579e79",
+        "target_digest": "c671fb651c395e343a312881c90f67e9aff3e421068601e5bc72101574954ee2"
+      },
       "source": {
         "authors": [
           "Gaston A. Brouwer",
@@ -37,7 +61,7 @@
         "revision": "8e68da9844b4508bbba2aee802ef226200fbdc68",
         "sha256": "515d06adb873791fac0a73fd81757b8332ea7851dd6569728603fcff8e579e79"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c671fb651c395e343a312881c90f67e9aff3e421068601e5bc72101574954ee2"
     }
   }
